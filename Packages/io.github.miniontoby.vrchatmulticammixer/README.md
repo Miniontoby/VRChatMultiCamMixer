@@ -84,11 +84,11 @@ Models:
   - Remote controlled PTZ camera
   - Can be operated to rotate around
   - Example usecases: tripod camera, but then in more tight locations without the operator needing to be in an ackward position
-- [ ] Dolly camera:
+- [x] Dolly camera:
   - A camera on a dolly/rails
   - Can be operated to rotate around and to move along the rails (left to right) and can be moved up and down a bit
   - Example usecases: more smooth moving talent framing shots or crowd overhead shots
-- [ ] Crane camera:
+- [x] Crane camera:
   - A camera on a jib/crane
   - Can be operated to rotate the camera around and to move and rotate the crane
   - Please be aware of people whilst using the crane! For safety, please put fencing around the crane. We are not responsible for any injuries.
@@ -102,7 +102,7 @@ Models:
   - A camera that you can hold
   - Can be operated to rotate and move around freely with the operator
   - Example usecases: more dynamic shots, moving shots
-- [ ] Steady camera:
+- [x] Steady camera:
   - A handheld camera, but with horizon-lock stabilisation
   - Can be operated to rotate and move around freely with the operator, but with stabilisation on the pitch and roll axis
   - Example usecases: for VR-based operators, so they dont need to keep their hands steady themselves

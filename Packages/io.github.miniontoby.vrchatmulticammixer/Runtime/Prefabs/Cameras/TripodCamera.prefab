@@ -279,11 +279,11 @@ Transform:
   m_GameObject: {fileID: 245332478338283295}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.70710707, w: 0.70710653}
-  m_LocalPosition: {x: 0.045180008, y: 0.63664, z: -0.085290015}
+  m_LocalPosition: {x: 0.045180015, y: 0.00474, z: -0.08529003}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2570570659701533808}
+  m_Father: {fileID: 6105312624995891678}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
 --- !u!65 &2728162109524305870
 BoxCollider:
@@ -931,7 +931,6 @@ Transform:
   m_Children:
   - {fileID: 5963490172062594958}
   - {fileID: 6105312624995891678}
-  - {fileID: 4536564747355991560}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6431302513388518429
@@ -980,7 +979,7 @@ MonoBehaviour:
   SynchronizePosition: 0
   AllowCollisionOwnershipTransfer: 0
   Reliable: 0
-  _syncMethod: 0
+  _syncMethod: 2
   serializedProgramAsset: {fileID: 11400000, guid: 3db85f46bc3110f459e5b1f6832d68ee,
     type: 2}
   programSource: {fileID: 11400000, guid: 368b02557fc083844b82b08cbd126c0a, type: 2}
@@ -2828,6 +2827,7 @@ Transform:
   - {fileID: 670802034306469608}
   - {fileID: 1711483053365086892}
   - {fileID: 328365438837441030}
+  - {fileID: 4536564747355991560}
   m_Father: {fileID: 2570570659701533808}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8319168748741289457
