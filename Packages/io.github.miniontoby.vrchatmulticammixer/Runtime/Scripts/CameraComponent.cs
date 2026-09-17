@@ -1,9 +1,12 @@
 ﻿using Cinemachine;
+using System;
 using UdonSharp;
 using UnityEngine;
 using VRC.SDK3.Components;
+using VRC.SDK3.UdonNetworkCalling;
+using VRC.SDKBase;
 
-[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
+[UdonBehaviourSyncMode(BehaviourSyncMode.Continuous)] // Continuous so we can put a VRCPickup onto it as well.
 public class CameraComponent : UdonSharpBehaviour
 {
 	[Tooltip("Assign a pickup for it to get its interact and use text automatically get updated to say the number of the camera input. Autodetected if not supplied")]
@@ -13,8 +16,23 @@ public class CameraComponent : UdonSharpBehaviour
 	public ScreenComponent previewScreen = null;
 	public TallyLightComponent tallyLight = null;
 
-	private void Start()
+	[UdonSynced] private float zoomSynced = 60;
+
+	[NonSerialized] private string inputField = string.Empty;
+#if PLATFORM_STANDALONE
+	[NonSerialized] private bool onPC = true;
+#else
+	[NonSerialized] private bool onPC = false;
+#endif
+
+	void Start()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
+		bool inVR = Networking.LocalPlayer.IsUserInVR();
+		bool onMobile = !onPC && !inVR;
+		inputField = onMobile ? string.Empty : (inVR ? "Vertical" : "Mouse ScrollWheel");
+
 		if (pickup == null)
 			pickup = GetComponentInChildren<VRCPickup>();
 		if (virtualCamera == null)
@@ -27,8 +45,35 @@ public class CameraComponent : UdonSharpBehaviour
 			tallyLight = GetComponentInChildren<TallyLightComponent>();
 	}
 
+	void Update()
+	{
+		if (previewCamera != null && !string.IsNullOrEmpty(inputField))
+		{
+			if (Networking.IsOwner(gameObject))
+			{
+				if (previewCamera.gameObject.activeSelf)
+				{
+					float mouseScrollWheel = Input.GetAxis(inputField);
+					float zoomValue = zoomSynced + -mouseScrollWheel * 10; // up is negative, down is positive
+					if (zoomValue < 1) zoomValue = 1;
+					if (zoomValue > 90) zoomValue = 90; //179 is total max
+					previewCamera.fieldOfView = zoomValue;
+
+					zoomSynced = zoomValue;
+					RequestSerialization();
+				}
+			}
+			else
+			{
+				previewCamera.fieldOfView = zoomSynced;
+			}
+		}
+	}
+
 	public override void OnPickup()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		if (previewCamera != null)
 		{
 			previewCamera.gameObject.SetActive(true);
@@ -42,6 +87,8 @@ public class CameraComponent : UdonSharpBehaviour
 
 	public override void OnDrop()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		if (previewScreen != null)
 		{
 			previewScreen.gameObject.SetActive(false);
@@ -51,5 +98,10 @@ public class CameraComponent : UdonSharpBehaviour
 			previewCamera.gameObject.SetActive(false);
 			previewCamera.targetTexture = null;
 		}
+	}
+
+	public float GetZoomValue()
+	{
+		return zoomSynced;
 	}
 }

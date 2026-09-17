@@ -8,7 +8,7 @@ A drag & drop multi-camera management system for VRChat worlds, allowing to do i
 ### Video Switchers
 
 Models:
-- [ ] Atem Mini Pro
+- [ ] Atem Mini (Pro) (ISO)
   - Inputs: 4
 - [x] Atem Mini Extreme
   - Inputs: 8
@@ -20,17 +20,50 @@ Models:
   - [ ] ATEM 4 M/E Constellation HD
     - Inputs: 40
 
-Features:
+Features included:
 - [x] Input preview selection
   - Input button becomes green when in preview
 - [x] Cutting from preview into program
   - Input button becomes red when in program
-- [ ] Transition/auto from preview into program
+- [ ] Transition/AUTO from preview into program
 - [x] Output preview selection:
-  - [x] Program
-  - [ ] Preview
-  - [x] Specific cameras
-  - [ ] Multi View
+  - [x] PGM/Program
+  - [ ] PVR/Preview
+  - [x] Specific camera
+  - [ ] MV/Multi View
+    - [ ] Preview, Program and 4x2 layout
+      
+      ```
+      [PREVIEW] [PROGRAM]
+      [PREVIEW] [PROGRAM]
+      [01] [02] [03] [04]
+      [05] [06] [07] [08]
+      ```
+    - [ ] 4x4 layout
+      
+      ```
+      [01] [02] [03] [04]
+      [05] [06] [07] [08]
+      [09] [10] [11] [12]
+      [13] [14] [15] [16]
+      ```
+    - [ ] 2x2 + Preview/Program and 4x2 layout
+      
+      ```
+      [01] [02] [PREVIEW]
+      [03] [04] [PREVIEW]
+      [05] [06] [07] [08]
+      [09] [10] [11] [12]
+      ```
+    - [ ] Preview/Program + 2x2 and 4x2 layout
+      
+      ```
+      [PROGRAM] [01] [02]
+      [PROGRAM] [03] [04]
+      [05] [06] [07] [08]
+      [09] [10] [11] [12]
+      ```
+    - [ ] Or just a modular layout in general.
 - [x] Remote control thru MIDI for using external controller instead of pressing buttons in-game
   - Uses ControlChange messages on channel 15 and control 126
   - There's code available of a NodeJS standalone app and there's a [Companion module](https://github.com/miniontoby/companion-module-vrchat-midi-multicammixer) available.
@@ -40,35 +73,58 @@ Features:
 
 Models:
 - [x] Static camera:
-  - Just a static camera for static shots.
+  - Just a static camera for static shots
   - Cannot be operated
   - Example usecases: Drumming booth camera
 - [x] Tripod camera:
   - A camera on a tripod
   - Can be operated to rotate around
   - Example usecases: talent framing shots or crowd overhead shots
+- [ ] PTZ/PanTiltZoom camera:
+  - Remote controlled PTZ camera
+  - Can be operated to rotate around
+  - Example usecases: tripod camera, but then in more tight locations without the operator needing to be in an ackward position
 - [ ] Dolly camera:
-  - A camera on rails
-  - Can be operated to rotate around and to move along the rails left to right and can be moved up and down a bit
-  - Example usecases: more interesting talent framing shots or crowd overhead shots
+  - A camera on a dolly/rails
+  - Can be operated to rotate around and to move along the rails (left to right) and can be moved up and down a bit
+  - Example usecases: more smooth moving talent framing shots or crowd overhead shots
 - [ ] Crane camera:
-  - A camera on a crane
-  - Can be operated to rotate around and to move with the crane
+  - A camera on a jib/crane
+  - Can be operated to rotate the camera around and to move and rotate the crane
+  - Please be aware of people whilst using the crane! For safety, please put fencing around the crane. We are not responsible for any injuries.
   - Example usecases: really interesting crowd shots
+- [ ] Cable/spider camera:
+  - A camera that flies using 4 cables, also known as cable or spider camera
+  - Can be operated to rotate the camera around and to move the camera in all directions and up/down
+  - Please be aware of people whilst moving the camera close to the floor! We are not responsible for any injuries.
+  - Example usecases: 'drone' like crowd shots, in/out moving shots
 - [x] Handheld camera:
   - A camera that you can hold
-  - Can be operated to move and rotate around freely
+  - Can be operated to rotate and move around freely with the operator
   - Example usecases: more dynamic shots, moving shots
+- [ ] Steady camera:
+  - A handheld camera, but with horizon-lock stabilisation
+  - Can be operated to rotate and move around freely with the operator, but with stabilisation on the pitch and roll axis
+  - Example usecases: for VR-based operators, so they dont need to keep their hands steady themselves
 
-Features:
+- [ ] Drone attachment/link:
+  - Attaches a MultiCamMixer compatible camera to an operator's VRC+ drone (links VRC+ drone to an input)
+  - Operator will hop into a 'chair' and can then control their VRC+ drone like normal and the camera will follow
+  - Program rendering vrchat account should turn off drones in their safety settings, if everything is recorded in the same instance (See cam-ops guide for vrchat clubs for more recommendations)
+  - Example usecases: FPV flying shots
+
+
+Features included:
 - [x] Preview screen when operating camera
 - [x] Tally light on camera
-  - Red on program
-  - Green on preview
-  - White on 'standby'
-  - Gray on not connected
+  - Red for Program
+  - Green for Preview
+  - White for 'Standby'
+  - Gray for Not Connected to any camera or mixer
 - [ ] Zoom control
+  - Scroll to zoom. Doesn't really work just yet.
 - [ ] Focus control
+- [ ] Comms/Bolero/RTS
 
 
 ## Usage/installation in Unity

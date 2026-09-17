@@ -2136,11 +2136,11 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 5227872286891381183}
   - {fileID: 2517918705513025493}
   - {fileID: 6024694688182054380}
   - {fileID: 1739854664004094380}
   - {fileID: 4990374727423606214}
-  - {fileID: 5227872286891381183}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6382379404283432235
@@ -3176,7 +3176,7 @@ GameObject:
   - component: {fileID: 4823993590179790228}
   - component: {fileID: 4619920663704781976}
   m_Layer: 0
-  m_Name: MIDI Listener
+  m_Name: MIDI Listener - TOGGLE WITH ACCESS CONTROL
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

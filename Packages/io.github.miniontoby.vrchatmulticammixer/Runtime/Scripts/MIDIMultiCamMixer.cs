@@ -1,8 +1,8 @@
+using System;
 using UdonSharp;
 using UnityEngine;
-using System;
+using VRC.SDK3.UdonNetworkCalling;
 using VRC.SDKBase;
-
 
 [DefaultExecutionOrder(1)]
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
@@ -21,9 +21,18 @@ public class MIDIMultiCamMixer : UdonSharpBehaviour
 
 	void Start()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		state = false;
 
 		mixerLogic._RegisterEvent(this, nameof(OnMixerStatusProgramUpdate), nameof(OnMixerStatusPreviewUpdate));
+	}
+
+	void OnDisable()
+	{
+		if (NetworkCalling.InNetworkCall) return;
+
+		MidiEnd();
 	}
 
 	public bool GetState()
@@ -33,12 +42,16 @@ public class MIDIMultiCamMixer : UdonSharpBehaviour
 
 	public void _RegisterEvent(Component obj, string callback)
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		eventObjects = Add(eventObjects, obj);
 		eventCallbacks = Add(eventCallbacks, callback);
 	}
 
-	void ProcessEvents()
+	private void ProcessEvents()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		for (int i = 0; i < eventObjects.Length; i++)
 		{
 			if (!eventObjects[i]) continue;
@@ -50,6 +63,8 @@ public class MIDIMultiCamMixer : UdonSharpBehaviour
 
 	public override void MidiControlChange(int channel, int number, int value)
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		if (mixerLogic == null) return;
 		if (channel != 15 || number != 126) return;
 
@@ -114,6 +129,8 @@ public class MIDIMultiCamMixer : UdonSharpBehaviour
 
 	void MidiStart()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		knockState = 3;
 		state = true;
 		Debug.Log("[MIDIMultiCamMixer] Unlocked and ready.");
@@ -123,17 +140,23 @@ public class MIDIMultiCamMixer : UdonSharpBehaviour
 
 	void MidiEnd()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		state = false;
 		knockState = 0;
 	}
 
 	public void OnMixerStatusProgramUpdate()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		Debug.Log("[MIDIMultiCamMixer] CurrentProgram: " + mixerLogic.CurrentProgram.ToString());
 	}
 
 	public void OnMixerStatusPreviewUpdate()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		Debug.Log("[MIDIMultiCamMixer] CurrentPreview: " + mixerLogic.CurrentPreview.ToString());
 	}
 

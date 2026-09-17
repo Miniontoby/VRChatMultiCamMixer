@@ -3,6 +3,7 @@ using System;
 using UdonSharp;
 using UnityEngine;
 using UnityEngine.UI;
+using VRC.SDK3.UdonNetworkCalling;
 using VRC.SDKBase;
 
 [UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
@@ -241,6 +242,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	private void InitializeInput(byte currentIndex)
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		MixerStateEnum currentIndexEnum = (MixerStateEnum)currentIndex;
 
 		bool hasVirtualCamera = GetVirtualCamera(currentIndexEnum) != null || currentIndex > (byte)MixerStateEnum.Input8;
@@ -282,6 +285,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	void Start()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		// Unsure if for loops are the best way to do stuff in udon sharp...
 		for (byte currentIndex = (byte)MixerStateEnum.Input1; currentIndex <= (byte)MixerStateEnum.OutputPGM; currentIndex++)
 		{
@@ -293,6 +298,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	public void _RegisterEvent(Component obj, string programCallback, string previewCallback)
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		eventObjects = Add(eventObjects, obj);
 		eventProgramCallbacks = Add(eventProgramCallbacks, programCallback);
 		eventPreviewCallbacks = Add(eventPreviewCallbacks, previewCallback);
@@ -300,6 +307,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	void ProcessProgramEvents()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		for (int i = 0; i < eventObjects.Length; i++)
 		{
 			if (!eventObjects[i]) continue;
@@ -311,6 +320,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	void ProcessPreviewEvents()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		for (int i = 0; i < eventObjects.Length; i++)
 		{
 			if (!eventObjects[i]) continue;
@@ -324,6 +335,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 	#region Custom Event Listeners
 	public void OnButtonInput1Clicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		if (input1 != null)
 		{
 			CurrentPreview = MixerStateEnum.Input1;
@@ -334,6 +347,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	public void OnButtonInput2Clicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		if (input2 != null)
 		{
 			CurrentPreview = MixerStateEnum.Input2;
@@ -344,6 +359,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	public void OnButtonInput3Clicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		if (input3 != null)
 		{
 			CurrentPreview = MixerStateEnum.Input3;
@@ -354,6 +371,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	public void OnButtonInput4Clicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		if (input4 != null)
 		{
 			CurrentPreview = MixerStateEnum.Input4;
@@ -364,6 +383,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	public void OnButtonInput5Clicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		if (input5 != null)
 		{
 			CurrentPreview = MixerStateEnum.Input5;
@@ -374,6 +395,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	public void OnButtonInput6Clicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		if (input6 != null)
 		{
 			CurrentPreview = MixerStateEnum.Input6;
@@ -384,6 +407,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	public void OnButtonInput7Clicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		if (input7 != null)
 		{
 			CurrentPreview = MixerStateEnum.Input7;
@@ -394,6 +419,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	public void OnButtonInput8Clicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		if (input8 != null)
 		{
 			CurrentPreview = MixerStateEnum.Input8;
@@ -404,6 +431,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	public void OnButtonInputMP1Clicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		//if (inputMP1 != null)
 		//{
 		CurrentPreview = MixerStateEnum.InputMP1;
@@ -414,6 +443,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	public void OnButtonInputMP2Clicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		//if (inputMP2 != null)
 		//{
 		CurrentPreview = MixerStateEnum.InputMP2;
@@ -424,6 +455,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	public void OnButtonInputSRCClicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		//if (inputSRC != null)
 		//{
 		//CurrentPreview = MixerStateEnum.InputSRC;
@@ -434,6 +467,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	public void OnButtonInputBlackClicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		//if (inputBlack != null)
 		//{
 		CurrentPreview = MixerStateEnum.InputBlack;
@@ -445,6 +480,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	public void OnButtonOutput1Clicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		if (input1 != null)
 		{
 			CurrentDisplayed = MixerStateEnum.Input1;
@@ -453,6 +490,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	public void OnButtonOutput2Clicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		if (input2 != null)
 		{
 			CurrentDisplayed = MixerStateEnum.Input2;
@@ -461,6 +500,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	public void OnButtonOutput3Clicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		if (input3 != null)
 		{
 			CurrentDisplayed = MixerStateEnum.Input3;
@@ -469,6 +510,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	public void OnButtonOutput4Clicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		if (input4 != null)
 		{
 			CurrentDisplayed = MixerStateEnum.Input4;
@@ -477,6 +520,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	public void OnButtonOutput5Clicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		if (input5 != null)
 		{
 			CurrentDisplayed = MixerStateEnum.Input5;
@@ -485,6 +530,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	public void OnButtonOutput6Clicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		if (input6 != null)
 		{
 			CurrentDisplayed = MixerStateEnum.Input6;
@@ -493,6 +540,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	public void OnButtonOutput7Clicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		if (input7 != null)
 		{
 			CurrentDisplayed = MixerStateEnum.Input7;
@@ -501,6 +550,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	public void OnButtonOutput8Clicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		if (input8 != null)
 		{
 			CurrentDisplayed = MixerStateEnum.Input8;
@@ -509,26 +560,36 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	public void OnButtonOutputCleanClicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		CurrentDisplayed = MixerStateEnum.OutputClean;
 	}
 
 	public void OnButtonOutputPVRClicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		CurrentDisplayed = MixerStateEnum.OutputPVR;
 	}
 
 	public void OnButtonOutputMVClicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		CurrentDisplayed = MixerStateEnum.OutputMV;
 	}
 
 	public void OnButtonOutputPGMClicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		CurrentDisplayed = MixerStateEnum.OutputPGM;
 	}
 
 	public void OnButtonTransitionCutClicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		MixerStateEnum oldProgram = CurrentProgram;
 		MixerStateEnum oldPreview = CurrentPreview;
 		CurrentPreview = MixerStateEnum.None;
@@ -540,6 +601,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	public void OnButtonTransitionAutoClicked()
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		MixerStateEnum oldProgram = CurrentProgram;
 		MixerStateEnum oldPreview = CurrentPreview;
 		CurrentPreview = MixerStateEnum.None;
@@ -581,6 +644,8 @@ public class MixerLogicScript : UdonSharpBehaviour
 
 	private void SetTallyColor(byte input, Color color)
 	{
+		if (NetworkCalling.InNetworkCall) return;
+
 		CameraComponent cameraComponent = GetCameraComponent((MixerStateEnum)input);
 		if (cameraComponent != null)
 			cameraComponent.tallyLight.Color = color;
