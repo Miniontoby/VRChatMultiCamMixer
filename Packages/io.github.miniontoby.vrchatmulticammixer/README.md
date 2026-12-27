@@ -132,6 +132,8 @@ Features included:
 
 ## Usage/installation in Unity
 
+Before you install this package, make sure to add the [ShaderGraphVRC VCC Repository](https://z3y.github.io/vpm-package-listing/) to your VCC/Alcom, and then continue on.
+
 First install the package to your world, either by adding the [VCC Repository](https://miniontoby.github.io/VRChatMultiCamMixer/) to your VCC/Alcom, or by importing the unitypackage from the [Github Releases](https://github.com/Miniontoby/VRChatMultiCamMixer/releases) page.  
 After doing that, you must drop in a mixer from the `Runtime/Prefabs/Mixers` folder in the VRChatMultiCamMixer package folder. You will likely want to edit the Culling Mask of the Program Camera to hide the UI layers!   
 After that, you can drop in camera's from the `Runtime/Prefabs/Cameras` folder in the VRChatMultiCamMixer package folder. You likely want to edit the Culling Mask of each of the Preview Camera's as well to hide UI related stuff, this is NOT done for you.  
