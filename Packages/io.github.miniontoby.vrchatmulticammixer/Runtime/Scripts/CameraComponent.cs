@@ -1,5 +1,6 @@
 ﻿using Cinemachine;
 using System;
+using System.Xml;
 using UdonSharp;
 using UnityEngine;
 using VRC.SDK3.Components;
@@ -15,8 +16,9 @@ public class CameraComponent : UdonSharpBehaviour
 	public Camera previewCamera = null;
 	public ScreenComponent previewScreen = null;
 	public TallyLightComponent tallyLight = null;
+    [NonSerialized] public VRCGridMixer internalGridMixer = null;
 
-	[UdonSynced] private float zoomSynced = 60;
+    [UdonSynced] private float zoomSynced = 60;
 
 	[NonSerialized] private string inputField = string.Empty;
 #if PLATFORM_STANDALONE
@@ -78,10 +80,16 @@ public class CameraComponent : UdonSharpBehaviour
 		{
 			previewCamera.gameObject.SetActive(true);
 			if (previewScreen != null && previewScreen.renderTexture != null)
-			{
-				previewScreen.gameObject.SetActive(true);
-				previewCamera.targetTexture = previewScreen.renderTexture;
-			}
+            {
+                previewScreen.gameObject.SetActive(true);
+                previewCamera.targetTexture = previewScreen.renderTexture;
+				/*
+                if (internalGridMixer != null && internalGridMixer.IsMultiViewActive)
+                {
+					previewScreen.renderTexture = previewCamera.targetTexture;
+                }
+				*/
+            }
 		}
 	}
 
@@ -95,8 +103,16 @@ public class CameraComponent : UdonSharpBehaviour
 		}
 		if (previewCamera != null)
 		{
-			previewCamera.gameObject.SetActive(false);
-			previewCamera.targetTexture = null;
+			if (internalGridMixer != null && internalGridMixer.IsMultiViewActive)
+			{
+				internalGridMixer.SetMultiViewActive(true);
+                // just to call ActivateMultiViewCameras()
+            }
+            else
+			{
+				previewCamera.gameObject.SetActive(false);
+				previewCamera.targetTexture = null;
+			}
 		}
 	}
 

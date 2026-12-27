@@ -62,7 +62,7 @@ MonoBehaviour:
       Data: 3|System.RuntimeType, mscorlib
     - Name: 
       Entry: 1
-      Data: MixerLogicScript, io.github.miniontoby.vrchatmulticammixer
+      Data: BaseMixerLogic, io.github.miniontoby.vrchatmulticammixer
     - Name: 
       Entry: 8
       Data: 

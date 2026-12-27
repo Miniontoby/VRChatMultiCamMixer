@@ -1,0 +1,159 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: MultiView_Main
+  m_Shader: {fileID: -6465566751694194690, guid: e1d4d7f8b3311324fba1b6b28be69ae0,
+    type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap:
+    RenderType: Opaque
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _CamTex0:
+        m_Texture: {fileID: 8400000, guid: 304c336b99e46b34fbd4c162b7049d11, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CamTex1:
+        m_Texture: {fileID: 8400000, guid: 86744c567dbd7a64f8dde0560ed28404, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CamTex10:
+        m_Texture: {fileID: 8400000, guid: 53b2649f7dda4a74d8425ae4dd745422, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CamTex11:
+        m_Texture: {fileID: 8400000, guid: b9873f5f8896e3f47982676981ebb615, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CamTex12:
+        m_Texture: {fileID: 8400000, guid: 16d107142ffc89547b550ae36d92dff5, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CamTex13:
+        m_Texture: {fileID: 8400000, guid: cd31bce683011eb49acd188bccb79e16, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CamTex14:
+        m_Texture: {fileID: 8400000, guid: a3b0cac01a92ee645b75c56c8b182f2a, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CamTex15:
+        m_Texture: {fileID: 8400000, guid: c53bbde76c2db4b48a62b839d9cf58ae, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CamTex2:
+        m_Texture: {fileID: 8400000, guid: 9e8b7231a521aee4db14c93a74af58e7, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CamTex3:
+        m_Texture: {fileID: 8400000, guid: 440a6433f9f953646aaa6ed698e1b6a8, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CamTex4:
+        m_Texture: {fileID: 8400000, guid: c6d4f8f36d89b0d49b4207716f8545e2, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CamTex5:
+        m_Texture: {fileID: 8400000, guid: 9a3f72d6cf1f47344a6e43de4c821b37, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CamTex6:
+        m_Texture: {fileID: 8400000, guid: 72253b9c9b82574499a8f06765a7c41c, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CamTex7:
+        m_Texture: {fileID: 8400000, guid: 00cf77ed6c79fc4448c965c312dc4961, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CamTex8:
+        m_Texture: {fileID: 8400000, guid: 49ddac82d50f0a64189dcf7ba6f142a0, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CamTex9:
+        m_Texture: {fileID: 8400000, guid: 6f91a8c361a1fae4dbe90c2f4cfa4d60, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _PreviewTex:
+        m_Texture: {fileID: 8400000, guid: e5d7380fcd286ef44954d885ac3d6589, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ProgramTex:
+        m_Texture: {fileID: 8400000, guid: 1feb67061a500ea48a65f55b3ba30ee5, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AlphaClip: 0
+    - _Blend: 0
+    - _CullMode: 2
+    - _DstBlend: 0
+    - _QueueControl: 0
+    - _QueueOffset: 0
+    - _SrcBlend: 1
+    - _Surface: 0
+    - _ZTest: 4
+    - _ZWrite: 1
+    - _ZWriteControl: 0
+    m_Colors:
+    - _GridMeta0: {r: 1, g: -1, b: 0, a: 0}
+    - _GridMeta1: {r: -2, g: -1, b: 0, a: 0}
+    - _GridMeta10: {r: 0, g: 2, b: 0, a: 0}
+    - _GridMeta11: {r: 0, g: 3, b: 0, a: 0}
+    - _GridMeta12: {r: 0, g: 4, b: 0, a: 0}
+    - _GridMeta13: {r: 0, g: 5, b: 0, a: 0}
+    - _GridMeta14: {r: 0, g: 6, b: 0, a: 0}
+    - _GridMeta15: {r: 0, g: 7, b: 0, a: 0}
+    - _GridMeta2: {r: 2, g: -1, b: 0, a: 0}
+    - _GridMeta3: {r: -2, g: -1, b: 0, a: 0}
+    - _GridMeta4: {r: -3, g: -1, b: 0, a: 0}
+    - _GridMeta5: {r: -4, g: -1, b: 0, a: 0}
+    - _GridMeta6: {r: -3, g: -1, b: 0, a: 0}
+    - _GridMeta7: {r: -4, g: -1, b: 0, a: 0}
+    - _GridMeta8: {r: 0, g: 0, b: 0, a: 0}
+    - _GridMeta9: {r: 0, g: 1, b: 0, a: 0}
+    - _GridRect0: {r: 0, g: 0.5, b: 0.5, a: 0.5}
+    - _GridRect1: {r: 0.25, g: 0.75, b: 0.25, a: 0.25}
+    - _GridRect10: {r: 0.5, g: 0.25, b: 0.25, a: 0.25}
+    - _GridRect11: {r: 0.75, g: 0.25, b: 0.25, a: 0.25}
+    - _GridRect12: {r: 0, g: 0, b: 0.25, a: 0.25}
+    - _GridRect13: {r: 0.25, g: 0, b: 0.25, a: 0.25}
+    - _GridRect14: {r: 0.5, g: 0, b: 0.25, a: 0.25}
+    - _GridRect15: {r: 0.75, g: 0, b: 0.25, a: 0.25}
+    - _GridRect2: {r: 0.5, g: 0.5, b: 0.5, a: 0.5}
+    - _GridRect3: {r: 0.75, g: 0.75, b: 0.25, a: 0.25}
+    - _GridRect4: {r: 0, g: 0.5, b: 0.25, a: 0.25}
+    - _GridRect5: {r: 0.25, g: 0.5, b: 0.25, a: 0.25}
+    - _GridRect6: {r: 0.5, g: 0.5, b: 0.25, a: 0.25}
+    - _GridRect7: {r: 0.75, g: 0.5, b: 0.25, a: 0.25}
+    - _GridRect8: {r: 0, g: 0.25, b: 0.25, a: 0.25}
+    - _GridRect9: {r: 0.25, g: 0.25, b: 0.25, a: 0.25}
+  m_BuildTextureStacks: []
+--- !u!114 &6891186687466783581
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 639247ca83abc874e893eb93af2b5e44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 0

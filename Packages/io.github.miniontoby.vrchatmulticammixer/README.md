@@ -12,6 +12,8 @@ Models:
   - Inputs: 4
 - [x] Atem Mini Extreme
   - Inputs: 8
+  - 2x MediaSource: Unsure if that will be added
+  - S/SRC = SuperSource, unsure if that will be added
 - [ ] Atem Constellation HD's (unsure if people need more than 8 cameras with Mini Extreme mixer. Like surely no-one would need 40 inputs, right?):
   - [ ] Atem 1 M/E Constellation HD
     - Inputs: 10
@@ -19,6 +21,7 @@ Models:
     - Inputs: 20
   - [ ] ATEM 4 M/E Constellation HD
     - Inputs: 40
+- [ ] Osee Gostream Omni 12 (ISO)
 
 Features included:
 - [x] Input preview selection
@@ -30,8 +33,8 @@ Features included:
   - [x] PGM/Program
   - [ ] PVR/Preview
   - [x] Specific camera
-  - [ ] MV/Multi View
-    - [ ] Preview, Program and 4x2 layout
+  - [x] MV/Multi View (PoC has been added, you might still experience issues)
+    - [x] Preview, Program and 4x2 layout
       
       ```
       [PREVIEW] [PROGRAM]
@@ -39,7 +42,7 @@ Features included:
       [01] [02] [03] [04]
       [05] [06] [07] [08]
       ```
-    - [ ] 4x4 layout
+    - [x] 4x4 layout
       
       ```
       [01] [02] [03] [04]
@@ -47,7 +50,7 @@ Features included:
       [09] [10] [11] [12]
       [13] [14] [15] [16]
       ```
-    - [ ] 2x2 + Preview/Program and 4x2 layout
+    - [x] 2x2 + Preview/Program and 4x2 layout
       
       ```
       [01] [02] [PREVIEW]
@@ -55,7 +58,7 @@ Features included:
       [05] [06] [07] [08]
       [09] [10] [11] [12]
       ```
-    - [ ] Preview/Program + 2x2 and 4x2 layout
+    - [x] Preview/Program + 2x2 and 4x2 layout
       
       ```
       [PROGRAM] [01] [02]
@@ -63,10 +66,10 @@ Features included:
       [05] [06] [07] [08]
       [09] [10] [11] [12]
       ```
-    - [ ] Or just a modular layout in general.
+    - [x] Or just a modular layout in general.
 - [x] Remote control thru MIDI for using external controller instead of pressing buttons in-game
   - Uses ControlChange messages on channel 15 and control 126
-  - There's code available of a NodeJS standalone app and there's a [Companion module](https://github.com/miniontoby/companion-module-vrchat-midi-multicammixer) available.
+  - There's code available of a [NodeJS standalone app](../../midi-control/) and there's a [Companion module](https://github.com/bitfocus/companion-module-miniontoby-midi-multicammixer) available.
 
 
 ### Camera's
@@ -84,7 +87,7 @@ Models:
   - Remote controlled PTZ camera
   - Can be operated to rotate around
   - Example usecases: tripod camera, but then in more tight locations without the operator needing to be in an ackward position
-- [x] Dolly camera:
+- [x] Dolly camera: (PoC has been added)
   - A camera on a dolly/rails
   - Can be operated to rotate around and to move along the rails (left to right) and can be moved up and down a bit
   - Example usecases: more smooth moving talent framing shots or crowd overhead shots
@@ -93,7 +96,7 @@ Models:
   - Can be operated to rotate the camera around and to move and rotate the crane
   - Please be aware of people whilst using the crane! For safety, please put fencing around the crane. We are not responsible for any injuries.
   - Example usecases: really interesting crowd shots
-- [ ] Cable/spider camera:
+- [x] Cable/spider camera: (PoC has been added)
   - A camera that flies using 4 cables, also known as cable or spider camera
   - Can be operated to rotate the camera around and to move the camera in all directions and up/down
   - Please be aware of people whilst moving the camera close to the floor! We are not responsible for any injuries.
@@ -136,7 +139,7 @@ After that, click on your mixer and then drag and drop the camera's you placed i
 After that, you can go test in the editor if it works, and if it works, you can go and upload your world to test it in VRChat!  
 
 For streaming the program feed, you'll likely want to get yourself a screenspace override shader. (As of writing this README, I am unsure if I should provide a shader for that. Lemme know in the issues tab!)  
-After getting that, you make a new material with that shader and then set `Runtime/RenderTextures/ProgramCamera-RT.rendertexture` as the texture for that material.  
+After getting that, you make a new material with that shader and then set `Runtime/RenderTextures/ProgramFeed-RT.rendertexture` as the texture for that material.  
 And then you put that material onto a sphere or cube or whatever you want, and then you can put your VRChat camera inside of that object, and then use the Spout streaming feature to import the feed into like OBS.  
 
 

@@ -7,6 +7,6 @@
 	},
 	"license": "MIT",
 	"dependencies": {
-		"@julusian/midi": "^3.6.1"
+		"@julusian/midi": "^3.9.0"
 	}
 }

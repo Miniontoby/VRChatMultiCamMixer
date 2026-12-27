@@ -8,7 +8,7 @@ using VRC.SDKBase;
 [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
 public class MIDIMultiCamMixer : UdonSharpBehaviour
 {
-	public MixerLogicScript mixerLogic;
+	public BaseMixerLogic mixerLogic;
 
 	private float lastUpdate = 0;
 
